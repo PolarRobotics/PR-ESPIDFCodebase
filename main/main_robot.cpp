@@ -164,8 +164,6 @@ extern "C" void main_app(void)
     case swerve:
       robot =
           new Swerve(SPECBOT_PIN1, SPECBOT_PIN2, SPECBOT_PIN3, SPECBOT_PIN4);
-      drive = new Drive(swerve, driveParams);
-      drive->setupMotors(DRIVE_M1, DRIVE_M2);
       break;
     case center_conversion:
       robot = new CenterConversion(SPECBOT_PIN1);
@@ -317,20 +315,25 @@ extern "C" void main_app(void)
         // quarterback turret.");
         ((QuarterbackTurret *)robot)->emergencyStop();
       }
+      // else if (robotType == swerve)
+      // {
+      //   // ESP_LOGI(TAG, "Emergency stop due to controller disconnect for
+      //   // swerve.");
+      //   ((Swerve *)robot)->emergencyStop();
+      // }
+      delay(5);
     }
-    delay(5);
+
+    /**
+     * @brief onConnection: Function to be called on controller connect
+     */
+
+    /**
+     * @brief onDisconnect: Function to be called on controller disconnect
+     * Stops bots from driving off and ramming into a wall or someone's foot if
+     * they disconnect
+     */
+
+    // WARNING: if program reaches end of function app_main() the MCU will
+    // restart.
   }
-
-  /**
-   * @brief onConnection: Function to be called on controller connect
-   */
-
-  /**
-   * @brief onDisconnect: Function to be called on controller disconnect
-   * Stops bots from driving off and ramming into a wall or someone's foot if
-   * they disconnect
-   */
-
-  // WARNING: if program reaches end of function app_main() the MCU will
-  // restart.
-}
