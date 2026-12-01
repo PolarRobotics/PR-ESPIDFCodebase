@@ -23,9 +23,9 @@ class SerialMotor : public MotorControlCommon
       int encAChanPin = -1,
       int encBChanPin = -1);
 
-  void writeRaw(int pwr);
+  void writeRaw(int pwr) const;
 
-  void writePercent(float pct);
+  void writePercent(float pct) const;
 
   int motorIndex() const;
 };
