@@ -216,6 +216,8 @@ extern "C" void main_app(void)
     ;  // wait for serial port to connect
   }
 
+  driveTask();
+
   /*
      __  __      _      ___   _   _     _        ___     ___    ____
     |  \/  |    / \    |_ _| | \ | |   | |      / _ \   / _ \  |  _ \
@@ -276,10 +278,6 @@ extern "C" void main_app(void)
         // ESP_LOGI(TAG, "Check if switching home or away...");
         if (dbOptions->debounceAndPressed(ps5.Options())) switchTackleSensor();
 
-        //* Update the motors based on the inputs from the controller
-        //* Can change functionality depending on subclass, like robot.action()
-        // ESP_LOGI(TAG, "Updating motors based on controller inputs...");
-        driveUpdate();
         // printDebugInfo(); // comment this line out to reduce compile
         // time and memory usage printCsvInfo(); // prints info to serial
         // monitor in a csv (comma separated value) format

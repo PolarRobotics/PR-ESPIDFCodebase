@@ -72,6 +72,9 @@
 #define TURN_SENSITIVITY_CUBIC_EXPONENT 3.0F
 #define WIFI_MOTOR_PERCENT_SCALE 100
 
+// time delay
+#define DRIVE_UPDATE_PERIOD_MS 5
+
 // !TODO: not sure if this is the correct location for this array
 // This array must follow the same order as MotorType to be used effectively
 // Max power value accepted via USBSabertooth Packetized Serial Protocol

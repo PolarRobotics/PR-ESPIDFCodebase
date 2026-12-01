@@ -567,7 +567,11 @@ int getMotorWifiValue(int motorRequested)
 void driveTask(void *pvParameters)
 {
   (void)pvParameters;
-  while (true) driveUpdate();
+  while (true)
+  {
+    driveUpdate();
+    vTaskDelay(pdMS_TO_TICKS(DRIVE_UPDATE_PERIOD_MS));
+  }
 }
 
 // start task function
