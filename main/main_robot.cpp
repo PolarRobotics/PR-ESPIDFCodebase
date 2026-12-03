@@ -216,7 +216,7 @@ extern "C" void main_app(void)
     ;  // wait for serial port to connect
   }
 
-  driveTask();
+  startDriveTask();
 
   /*
      __  __      _      ___   _   _     _        ___     ___    ____

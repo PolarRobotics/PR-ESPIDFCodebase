@@ -575,8 +575,11 @@ void driveTask(void *pvParameters)
 }
 
 // start task function
-// check stack size
-BaseType_t taskCreated =
-    xTaskCreate(driveTask, "drive_task", 8192, nullptr, 5, nullptr);
-// check if it created successfully
-if (taskCreated != pdPASS) ESP_LOGE(TAG, "Failed to create drive task");
+void startDriveTask()
+{
+  // check stack size
+  BaseType_t taskCreated =
+      xTaskCreate(driveTask, "drive_task", 8192, nullptr, 5, nullptr);
+  // check if it created successfully
+  if (taskCreated != pdPASS) ESP_LOGE(TAG, "Failed to create drive task");
+}
