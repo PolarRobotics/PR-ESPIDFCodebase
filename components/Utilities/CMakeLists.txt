@@ -10,4 +10,7 @@ idf_component_register(
         Types
         espressif__arduino-esp32
         usbsabertooth 
+    PRIV_REQUIRES 
+        esp_adc 
+        driver
 )
