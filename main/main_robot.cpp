@@ -51,6 +51,7 @@ static const char *TAG = "MainRobot";
 #include <ConfigManager.h>
 #include <PRConsole.h>
 #include <TackleSensor.h>
+#include <VoltageMonitor.h>
 
 // Sabertooth USB Serial Library
 #include <sabertoothinst.h>
@@ -200,7 +201,7 @@ extern "C" void main_app(void)
   if (driveIsInitialized()) printSetup();
 
   //! Activate Pairing Process: this code is BLOCKING, not instantaneous
-  activatePairing();
+  // activatePairing();
 
   ESP_LOGI(TAG, "Attaching PS5 callbacks...");
   ps5.attachOnConnect(onConnection);
@@ -215,6 +216,8 @@ extern "C" void main_app(void)
   {
     ;  // wait for serial port to connect
   }
+
+  voltageMonitorStart();
 
   /*
      __  __      _      ___   _   _     _        ___     ___    ____
